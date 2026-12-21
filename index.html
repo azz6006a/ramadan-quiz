@@ -111,6 +111,35 @@ input[type=text]:focus-visible,button:focus-visible{outline:3px solid var(--em3)
 .big{display:flex;align-items:center;justify-content:center;gap:10px;font-size:2.4rem;font-weight:800;color:#2b1d00;direction:ltr;font-variant-numeric:tabular-nums;margin:6px auto;width:max-content;padding:2px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#e4b957);box-shadow:0 4px 0 #8a6a1f}
 .cert{margin-top:14px;padding:6px;border-radius:18px;background:linear-gradient(135deg,#ffe49a,#b98a2e,#ffe49a)}
 .cert img{width:100%;height:auto;display:block;border-radius:12px}
+.lbh{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#0a5444,#06392f);color:var(--gold);border:2px solid var(--gold);position:relative;overflow:hidden}
+.lbh .tro{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#d4a94a);color:#3a2a00}
+.lbh b{display:block;font-size:1.25rem;font-weight:800}
+.lbh small{color:#e9e1c6;font-size:.85rem}
+.lbh .cres{position:absolute;left:-6px;top:-10px;opacity:.2}
+.lb{display:grid;gap:9px;margin-top:10px}
+.row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 10px;padding:9px 10px;border-radius:18px;background:#fff;border:1.5px solid #e1d3a6;box-shadow:0 2px 0 rgba(15,59,49,.08);animation:pop .4s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row.g1{background:linear-gradient(135deg,#fff4cf,#ffe49a);border-color:#d4a94a}
+.row.g2{background:linear-gradient(135deg,#f4f6f8,#dde3e8);border-color:#a9b4bd}
+.row.g3{background:linear-gradient(135deg,#fbe9dc,#f0c8a8);border-color:#c98b5c}
+.row.me{outline:3px solid rgba(27,154,104,.55);outline-offset:1px}
+.rk{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:var(--ink2);background:rgba(15,59,49,.08)}
+.rk svg{width:26px;height:26px;display:block}
+.rk.t1{background:linear-gradient(180deg,#ffe9a8,#d4a94a)}.rk.t1 svg{fill:#7a5600}
+.rk.t2{background:linear-gradient(180deg,#fff,#b9c3cb)}.rk.t2 svg{fill:#56626c}
+.rk.t3{background:linear-gradient(180deg,#f7d3b4,#c98b5c)}.rk.t3 svg{fill:#6b3d1c}
+.who{flex:1;min-width:0;line-height:1.35}
+.who b{display:block;font-size:1.02rem;color:var(--ink);word-break:break-word}
+.who small{color:var(--ink2);font-size:.85rem}
+.who .you{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;background:var(--ok);color:#fff;font-size:.72rem;font-weight:800}
+.st{flex:none;text-align:left}
+.pts{display:inline-flex;align-items:baseline;gap:4px;padding:0 10px;border-radius:999px;background:var(--em2);color:var(--gold);font-size:1.3rem;font-weight:800;line-height:1.5}
+.pts small{font-size:.7rem;font-weight:700;color:#e9e1c6}
+.mini{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:space-around;margin-top:2px;padding-top:6px;border-top:1px dashed rgba(15,59,49,.2);font-size:.82rem;color:var(--ink2);direction:ltr;font-variant-numeric:tabular-nums}
+.mini span{display:inline-flex;align-items:center;gap:3px}
+.mini .ok{color:var(--ok);font-weight:800}
+.mini .fire{color:#d9632b;font-weight:800}
+.mini .clk{color:#2c7bd0;font-weight:700}
 .card{margin-top:14px;padding:14px;border-radius:20px;background:var(--ivory);color:var(--ink);border:2px solid var(--gold2)}
 .card h2{font-size:1.15rem;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
@@ -239,6 +268,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     <div class="big"><span id="finalPts"></span></div>
     <p class="sub">وقتك الكلي</p>
     <div class="big"><span id="final">00:00.0</span></div>
+    <p class="sub" id="stats"></p>
     <p class="sub" id="rank"></p>
 
     <div class="cert"><img id="certImg" alt="شهادة شكر وتقدير"></div>
@@ -247,11 +277,9 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     <p class="sub" id="saveTip" style="margin-top:8px;font-size:.9rem">لحفظ الشهادة: اضغطي عليها مطولاً واختاري «حفظ الصورة»، أو التقطي صورة للشاشة.</p>
 
     <div class="card">
-      <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c7424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>لوحة الصدارة</h2>
-      <table>
-        <thead><tr><th>#</th><th>الاسم</th><th>النقاط</th><th>الوقت</th></tr></thead>
-        <tbody id="board"></tbody>
-      </table>
+      
+      <div class="lbh"><span class="tro"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span><div><b>لوحة الصدارة</b><small>الأعلى نقاطاً، وعند التساوي الأسرع</small></div><svg class="cres" width="90" height="90" viewBox="0 0 100 100" fill="#f0cd7c"><path d="M58 8a44 44 0 1 0 34 70 35 35 0 1 1 -34 -70z"/></svg></div>
+      <div id="board" class="lb"></div>
       <span class="tag">نسخة تجريبية: اللوحة محفوظة على هذا الجهاز فقط</span>
     </div>
     <button id="again" class="btn ghost" type="button">العودة للبداية</button>
@@ -287,10 +315,10 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
      q:'ما الدلالة الدقيقة لصيغة المبالغة (ثَجَّاجًا) في وصف ماء المطر؟',
      o:['كثير الصبّ، غزير التدفق، ومتتابع النزول','صافٍ وخالٍ من الشوائب والأملاح','متجدد بتعاقب الفصول الأربعة بانتظام'], a:0}
   ];
-  var PENALTY = 10000, KEY = 'ramadan_nabaa_lb_v2';
+  var PENALTY = 10000, KEY = 'ramadan_nabaa_lb_v3';
   var LET = ['أ','ب','ج'];
   var $ = function(id){return document.getElementById(id)};
-  var st = {name:'', cls:'', i:0, t0:0, pen:0, tick:null, locked:false, adv:null, pts:0, queue:[], val:10};
+  var st = {name:'', cls:'', i:0, t0:0, pen:0, tick:null, locked:false, adv:null, pts:0, queue:[], val:10, correct:0, cur:0, best:0};
   var STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></svg>';
 
   function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}); }
@@ -349,13 +377,13 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     Array.prototype.forEach.call(kids, function(b){ b.disabled = true; });
     if(idx === q.a){
       btn.classList.add('ok'); btn.querySelector('.mk').textContent = '✓';
-      st.pts += st.val;
+      st.pts += st.val; st.correct++; st.cur++; if(st.cur > st.best) st.best = st.cur;
       $('note').style.color = '#9be8c3';
       $('note').textContent = 'إجابة صحيحة: +' + ar(st.val) + ' نقاط';
     } else {
       btn.classList.add('bad'); btn.querySelector('.mk').textContent = '✕';
       var good = kids[q.a]; good.classList.add('ok'); good.querySelector('.mk').textContent = '✓';
-      st.queue = [5,7];
+      st.queue = [5,7]; st.cur = 0;
       $('note').style.color = '';
       $('note').textContent = (st.i === Q.length-1) ? 'إجابة خاطئة: لا نقاط لهذا السؤال.' : 'إجابة خاطئة: لا نقاط لهذا السؤال، وما بعده بـ ٥ ثم ٧ نقاط.';
     }
@@ -381,25 +409,43 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     $('timer').textContent = fmt(ms);
     var id = Date.now();
     var list = load();
-    list.push({id:id, name:st.name, cls:st.cls, pts:st.pts, ms:ms, ts:id});
+    list.push({id:id, name:st.name, cls:st.cls, pts:st.pts, ok:st.correct, streak:st.best, ms:ms, ts:id});
     list.sort(function(a,b){return (b.pts-a.pts) || (a.ms-b.ms)});
     list = list.slice(0,50);
     save(list);
 
     $('final').textContent = fmt(ms);
+    $('stats').textContent = 'الإجابات الصحيحة: ' + ar(st.correct) + ' من ' + ar(Q.length) + '  ·  أطول تتابع صحيح: ' + ar(st.best);
     $('finalPts').textContent = ar(st.pts) + ' من ' + ar(Q.length*10);
     var pos = list.findIndex(function(x){return x.id===id});
     $('rank').textContent = pos>=0 ? 'ترتيبك في اللوحة: ' + ar(pos+1) + ' من ' + ar(list.length) : '';
     drawCert(st.name, st.cls, fmt(ms), st.pts);
 
     var tb = $('board'); tb.textContent = '';
+    var CROWN = '<svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg>';
+    var FIRE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px"><path d="M12 2c1 4-2 5-2 8 0 1 .5 2 1.5 2.5C10 12 9 11 9 9.5 6.500 11 5 13.500 5 16a7 7 0 0 0 14 0c0-4-3-6-4-9-1 1-1.500 2-1.500 3C13 8 12.500 5 12 2z"/></svg>';
+    var CHECK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".15"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>';
+    var CLOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>';
     list.slice(0,10).forEach(function(x, k){
-      var tr = document.createElement('tr'); if(x.id===id) tr.className = 'me';
-      var c1 = document.createElement('td'); c1.textContent = k+1;
-      var c2 = document.createElement('td'); c2.textContent = x.name + (x.cls ? ' – ' + x.cls : '');
-      var cP = document.createElement('td'); cP.textContent = ar(x.pts);
-      var c3 = document.createElement('td'); c3.className = 't'; c3.textContent = fmt(x.ms);
-      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(cP); tr.appendChild(c3); tb.appendChild(tr);
+      var row = document.createElement('div'); row.className = 'row' + (k<3 ? ' g'+(k+1) : '') + (x.id===id ? ' me' : '');
+      row.style.animationDelay = (k*0.06) + 's';
+      var rk = document.createElement('div'); rk.className = 'rk' + (k<3 ? ' t'+(k+1) : '');
+      if(k<3) rk.innerHTML = CROWN; else rk.textContent = ar(k+1);
+      var who = document.createElement('div'); who.className = 'who';
+      var nb = document.createElement('b'); nb.textContent = x.name;
+      if(x.id===id){ var yo = document.createElement('span'); yo.className = 'you'; yo.textContent = 'أنتِ'; nb.appendChild(yo); }
+      var sm = document.createElement('small'); sm.textContent = x.cls || '';
+      who.appendChild(nb); who.appendChild(sm);
+      var stc = document.createElement('div'); stc.className = 'st';
+      var pt = document.createElement('span'); pt.className = 'pts'; pt.textContent = ar(x.pts);
+      var pl = document.createElement('small'); pl.textContent = 'نقطة'; pt.appendChild(pl);
+      var mini = document.createElement('div'); mini.className = 'mini';
+      var m1 = document.createElement('span'); m1.className = 'ok'; m1.innerHTML = CHECK + ' '; m1.appendChild(document.createTextNode(ar(x.ok)));
+      var m2 = document.createElement('span'); m2.className = 'fire'; m2.innerHTML = FIRE + ' '; m2.appendChild(document.createTextNode(ar(x.streak)));
+      var m3 = document.createElement('span'); m3.className = 'clk'; m3.innerHTML = CLOCK + ' '; m3.appendChild(document.createTextNode(fmt(x.ms)));
+      mini.appendChild(m3); mini.appendChild(m2); mini.appendChild(m1);
+      row.appendChild(rk); row.appendChild(who); row.appendChild(pt); row.appendChild(mini);
+      tb.appendChild(row);
     });
     show('done');
   }
@@ -483,7 +529,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     var c = $('cls').value.trim().replace(/\s+/g,' ');
     if(c.length < 1){ $('nmErr').textContent = 'اكتبي صفك أيضاً.'; $('cls').focus(); return; }
     $('nmErr').textContent = '';
-    st.name = n; st.cls = c; st.i = 0; st.pen = 0; st.pts = 0; st.queue = [];
+    st.name = n; st.cls = c; st.i = 0; st.pen = 0; st.pts = 0; st.queue = []; st.correct = 0; st.cur = 0; st.best = 0;
     show('quiz'); render();
     st.t0 = performance.now();
     clearInterval(st.tick);
