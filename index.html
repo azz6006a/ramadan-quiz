@@ -78,6 +78,9 @@ input[type=text]:focus-visible,button:focus-visible{outline:3px solid var(--em3)
 .ln{flex:1;max-width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}
 .ln.done{background:var(--gold)}
 
+.chips{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.chip{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800;color:var(--gold)}
+.chip b{color:#fff}
 .vcard{position:relative;margin-top:16px;padding:46px 8px 14px;background:linear-gradient(180deg,var(--ivory),var(--ivory2));color:var(--ink);border-radius:20px;border:2px solid var(--gold2);box-shadow:0 0 0 4px rgba(240,205,124,.18),0 14px 26px rgba(0,0,0,.28);text-align:center}
 .vcard::before{content:"";position:absolute;inset:6px;border:1px solid rgba(156,116,36,.55);border-radius:15px;pointer-events:none}
 .sname{position:absolute;top:-16px;right:50%;transform:translateX(50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -176,8 +179,8 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       <div class="rules">
         <div class="rule r1"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><div><b>اكتبي اسمك وصفك</b><span>ثم اضغطي «ابدأ المسابقة».</span></div></div>
         <div class="rule r2"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><b>عداد الوقت</b><span>يعمل من لحظة الضغط على «ابدأ».</span></div></div>
-        <div class="rule r3"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><div><b>الإجابة الخاطئة</b><span>تضيف ١٠ ثوانٍ إلى وقتك، وتعيدين المحاولة.</span></div></div>
-        <div class="rule r4"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span><div><b>شهادة ولوحة الصدارة</b><span>لمن تنهي المراحل الست.</span></div></div>
+        <div class="rule r3"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><div><b>النقاط</b><span>كل سؤال ١٠ نقاط. من أخطأت لا تحصل على نقاطه، ويقل ما بعده (٥ ثم ٧) ثم يعود ١٠.</span></div></div>
+        <div class="rule r4"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span><div><b>شهادة ولوحة الصدارة</b><span>الترتيب بالنقاط، وعند التساوي الأسرع أولاً.</span></div></div>
       </div>
     </div>
 
@@ -203,6 +206,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       </div>
     </div>
     <div class="track" id="track" aria-hidden="true"></div>
+    <div class="chips"><span class="chip">النقاط: <b id="pts">٠</b></span><span class="chip">قيمة هذا السؤال: <b id="val">١٠</b></span></div>
 
     <div class="vcard">
       <div class="sname"><span class="cart" id="sName"></span></div>
@@ -231,6 +235,8 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       </svg>
     </div>
     <h1 style="font-size:1.8rem">أحسنتِ! أنهيتِ المراحل الست</h1>
+    <p class="sub">مجموع نقاطك</p>
+    <div class="big"><span id="finalPts"></span></div>
     <p class="sub">وقتك الكلي</p>
     <div class="big"><span id="final">00:00.0</span></div>
     <p class="sub" id="rank"></p>
@@ -243,7 +249,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     <div class="card">
       <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9c7424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>لوحة الصدارة</h2>
       <table>
-        <thead><tr><th>#</th><th>الاسم</th><th>الوقت</th></tr></thead>
+        <thead><tr><th>#</th><th>الاسم</th><th>النقاط</th><th>الوقت</th></tr></thead>
         <tbody id="board"></tbody>
       </table>
       <span class="tag">نسخة تجريبية: اللوحة محفوظة على هذا الجهاز فقط</span>
@@ -281,10 +287,10 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
      q:'ما الدلالة الدقيقة لصيغة المبالغة (ثَجَّاجًا) في وصف ماء المطر؟',
      o:['كثير الصبّ، غزير التدفق، ومتتابع النزول','صافٍ وخالٍ من الشوائب والأملاح','متجدد بتعاقب الفصول الأربعة بانتظام'], a:0}
   ];
-  var PENALTY = 10000, KEY = 'ramadan_nabaa_lb_v1';
+  var PENALTY = 10000, KEY = 'ramadan_nabaa_lb_v2';
   var LET = ['أ','ب','ج'];
   var $ = function(id){return document.getElementById(id)};
-  var st = {name:'', cls:'', i:0, t0:0, pen:0, tick:null, locked:false, adv:null};
+  var st = {name:'', cls:'', i:0, t0:0, pen:0, tick:null, locked:false, adv:null, pts:0, queue:[], val:10};
   var STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></svg>';
 
   function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}); }
@@ -310,6 +316,8 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
   function render(){
     var q = Q[st.i];
     st.locked = false; clearTimeout(st.adv);
+    st.val = st.queue.length ? st.queue.shift() : 10;
+    $('val').textContent = ar(st.val); $('pts').textContent = ar(st.pts);
     $('stage').textContent = 'المرحلة ' + ar(st.i+1) + ' من ' + ar(Q.length);
     track();
     var parts = q.r.split(': ');
@@ -335,19 +343,24 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
   }
 
   function pick(btn, idx){
-    if(st.locked || btn.disabled) return;
-    var q = Q[st.i];
+    if(st.locked) return;
+    st.locked = true;
+    var q = Q[st.i], kids = $('opts').children;
+    Array.prototype.forEach.call(kids, function(b){ b.disabled = true; });
     if(idx === q.a){
-      st.locked = true;
       btn.classList.add('ok'); btn.querySelector('.mk').textContent = '✓';
-      Array.prototype.forEach.call($('opts').children, function(b){ b.disabled = true; });
-      $('next').classList.add('on');
-      st.adv = setTimeout(next, 650);
+      st.pts += st.val;
+      $('note').style.color = '#9be8c3';
+      $('note').textContent = 'إجابة صحيحة: +' + ar(st.val) + ' نقاط';
     } else {
-      btn.classList.add('bad'); btn.querySelector('.mk').textContent = '✕'; btn.disabled = true;
-      st.pen += PENALTY;
-      $('note').textContent = 'إجابة غير صحيحة: أُضيفت ١٠ ثوانٍ. حاولي مرة أخرى.';
+      btn.classList.add('bad'); btn.querySelector('.mk').textContent = '✕';
+      var good = kids[q.a]; good.classList.add('ok'); good.querySelector('.mk').textContent = '✓';
+      st.queue = [5,7];
+      $('note').style.color = '';
+      $('note').textContent = (st.i === Q.length-1) ? 'إجابة خاطئة: لا نقاط لهذا السؤال.' : 'إجابة خاطئة: لا نقاط لهذا السؤال، وما بعده بـ ٥ ثم ٧ نقاط.';
     }
+    $('pts').textContent = ar(st.pts);
+    $('next').classList.add('on');
   }
 
   function next(){
@@ -368,29 +381,31 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     $('timer').textContent = fmt(ms);
     var id = Date.now();
     var list = load();
-    list.push({id:id, name:st.name, cls:st.cls, ms:ms, ts:id});
-    list.sort(function(a,b){return a.ms-b.ms});
+    list.push({id:id, name:st.name, cls:st.cls, pts:st.pts, ms:ms, ts:id});
+    list.sort(function(a,b){return (b.pts-a.pts) || (a.ms-b.ms)});
     list = list.slice(0,50);
     save(list);
 
     $('final').textContent = fmt(ms);
+    $('finalPts').textContent = ar(st.pts) + ' من ' + ar(Q.length*10);
     var pos = list.findIndex(function(x){return x.id===id});
     $('rank').textContent = pos>=0 ? 'ترتيبك في اللوحة: ' + ar(pos+1) + ' من ' + ar(list.length) : '';
-    drawCert(st.name, st.cls, fmt(ms));
+    drawCert(st.name, st.cls, fmt(ms), st.pts);
 
     var tb = $('board'); tb.textContent = '';
     list.slice(0,10).forEach(function(x, k){
       var tr = document.createElement('tr'); if(x.id===id) tr.className = 'me';
       var c1 = document.createElement('td'); c1.textContent = k+1;
       var c2 = document.createElement('td'); c2.textContent = x.name + (x.cls ? ' – ' + x.cls : '');
+      var cP = document.createElement('td'); cP.textContent = ar(x.pts);
       var c3 = document.createElement('td'); c3.className = 't'; c3.textContent = fmt(x.ms);
-      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tb.appendChild(tr);
+      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(cP); tr.appendChild(c3); tb.appendChild(tr);
     });
     show('done');
   }
 
   var certCanvas = null;
-  function drawCert(name, cls, time){
+  function drawCert(name, cls, time, pts){
     var W = 1754, H = 1240;
     var c = document.createElement('canvas'); c.width = W; c.height = H;
     var x = c.getContext('2d');
@@ -421,7 +436,8 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       x.fillStyle = '#0f3b31'; x.font = '500 46px Tajawal, sans-serif';
       x.fillText('الصف: ' + cls, W/2, 692);
       x.fillText('لإتمامها مسابقة رمضان في تأمل آيات من سورة النبأ', W/2, 780);
-      x.fillText('بزمن قدره ' + time + '   ·   ' + date, W/2, 850);
+      x.fillText('بمجموع ' + ar(pts) + ' من ' + ar(Q.length*10) + ' نقطة', W/2, 850);
+      x.fillText('بزمن قدره ' + time + '   ·   ' + date, W/2, 915);
       x.strokeStyle = '#9c7424'; x.lineWidth = 3;
       x.beginPath(); x.moveTo(320,1030); x.lineTo(720,1030); x.moveTo(W-720,1030); x.lineTo(W-320,1030); x.stroke();
       x.font = '500 36px Tajawal, sans-serif'; x.fillStyle = '#0f3b31';
@@ -467,7 +483,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     var c = $('cls').value.trim().replace(/\s+/g,' ');
     if(c.length < 1){ $('nmErr').textContent = 'اكتبي صفك أيضاً.'; $('cls').focus(); return; }
     $('nmErr').textContent = '';
-    st.name = n; st.cls = c; st.i = 0; st.pen = 0;
+    st.name = n; st.cls = c; st.i = 0; st.pen = 0; st.pts = 0; st.queue = [];
     show('quiz'); render();
     st.t0 = performance.now();
     clearInterval(st.tick);
