@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقة رمضان – آيات من سورة النبأ</title>
+<meta name="claude:search" content="مسابقة رمضانية قرآنية عربية قصيرة من ست مراحل، في كل مرحلة آية من سورة النبأ وسؤال بثلاثة خيارات. تكتب الطالبة اسمها وصفها ثم تضغط ابدأ فيعمل عداد الوقت، وفي النهاية تظهر لوحة الصدارة وشهادة شكر وتقدير. بهوية زمردية وذهبية مع زخارف إسلامية وفوانيس ومصحف ومسجد.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em1:#04251e; --em2:#06392f; --em3:#0a5444;
+  --gold:#f0cd7c; --gold2:#d4a94a; --gold3:#9c7424;
+  --ivory:#fbf4de; --ivory2:#f3e7c4; --ink:#0f3b31; --ink2:#46604f;
+  --ok:#1b9a68; --bad:#c2453e;
+  --line:rgba(240,205,124,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:118%}
+html,body{min-height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;color:#f6f0dc;line-height:1.7;background:radial-gradient(120% 60% at 50% 0%,var(--em3),var(--em2) 45%,var(--em1)) fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* زخرفة هندسية ومسجد أسفل الشاشة */
+.deco{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0}
+.deco .pat{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23f0cd7c' stroke-opacity='.22' stroke-width='1.1'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='3.5'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.deco svg{position:absolute;bottom:0;left:0;width:100%;height:92px}
+.wrap{max-width:700px;margin:0 auto;padding:12px 10px 150px;position:relative;z-index:1}
+.screen{display:none}.screen.on{display:block}
+
+/* شاشة البداية */
+.hero{position:relative;height:190px;margin:0 -10px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.sway{transform-box:fill-box;transform-origin:top center;animation:sway 4s ease-in-out infinite}
+.sway.b{animation-delay:-1.8s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+h1{font-family:'Amiri',serif;font-size:2.1rem;line-height:1.35;color:var(--gold);text-align:center;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{text-align:center;color:#e9e1c6;margin:2px 0 6px}
+.orn{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 4px;color:var(--gold)}
+.orn i{height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+
+.frame{position:relative;margin-top:30px;padding:36px 14px 14px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 0 0 5px rgba(240,205,124,.10),0 12px 30px rgba(0,0,0,.25)}
+.frame::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(240,205,124,.5);border-radius:16px;pointer-events:none}
+.badge{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe49a,var(--gold2));border:3px solid var(--em2);box-shadow:0 0 0 2px var(--gold)}
+.frame h2{text-align:center;font-size:1.3rem;color:var(--gold);position:relative}
+.def{text-align:center;color:#f2ecd6;margin:6px 4px 14px;position:relative}
+.rules{display:grid;gap:10px;position:relative}
+.rule{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--ivory);color:var(--ink);border:1px solid var(--gold2);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.rule .ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.rule b{display:block;font-size:1.05rem}
+.rule span:not(.ico){display:block;font-size:1rem;color:var(--ink2)}
+.r1 .ico{background:#1b9a68}.r2 .ico{background:#2c7bd0}.r3 .ico{background:#e0793f}.r4 .ico{background:#b98a2e}
+
+.form{margin-top:16px;padding:16px;border-radius:20px;background:var(--ivory);color:var(--ink);border:2px solid var(--gold2);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+label{display:block;font-weight:800;margin-bottom:6px;color:var(--ink)}
+input[type=text]{width:100%;min-height:52px;font:inherit;font-size:1.1rem;padding:10px 14px;border-radius:14px;border:2px solid #cdbb85;background:#fff;color:var(--ink)}
+input[type=text]::placeholder{color:#8a9a8f}
+input[type=text]:focus-visible,button:focus-visible{outline:3px solid var(--em3);outline-offset:2px;border-color:var(--gold3)}
+.err{color:var(--bad);min-height:1.6em;font-size:.95rem;margin:4px 0;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;font:inherit;font-size:1.25rem;font-weight:800;border:0;border-radius:18px;cursor:pointer;color:#2b1d00;background:linear-gradient(180deg,#ffe9a8,#e4b957 55%,#c79a36);box-shadow:0 5px 0 #8a6a1f,0 10px 18px rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6a1f}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none;margin-top:12px}
+
+/* المراحل */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.stage{font-weight:800;color:var(--gold);font-size:1.05rem}
+.timer{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;direction:ltr;font-size:1.5rem;font-weight:800;color:#2b1d00;background:linear-gradient(180deg,#ffe9a8,#e4b957);border-radius:999px;padding:2px 16px 2px 12px;box-shadow:0 3px 0 #8a6a1f}
+.track{display:flex;align-items:center;justify-content:center;margin:14px 0 4px}
+.step{width:34px;height:34px;display:grid;place-items:center}
+.step svg{width:30px;height:30px}
+.step path{fill:rgba(255,255,255,.12);stroke:var(--line);stroke-width:1.2}
+.step.done path{fill:var(--gold);stroke:#fff2c6}
+.step.cur path{fill:rgba(240,205,124,.3);stroke:var(--gold);stroke-width:2.2}
+.step.cur svg{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+.ln{flex:1;max-width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}
+.ln.done{background:var(--gold)}
+
+.chips{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.chip{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-weight:800;color:var(--gold)}
+.chip b{color:#fff}
+.vcard{position:relative;margin-top:16px;padding:46px 8px 14px;background:linear-gradient(180deg,var(--ivory),var(--ivory2));color:var(--ink);border-radius:20px;border:2px solid var(--gold2);box-shadow:0 0 0 4px rgba(240,205,124,.18),0 14px 26px rgba(0,0,0,.28);text-align:center}
+.vcard::before{content:"";position:absolute;inset:6px;border:1px solid rgba(156,116,36,.55);border-radius:15px;pointer-events:none}
+.sname{position:absolute;top:-16px;right:50%;transform:translateX(50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sname .cart{background:linear-gradient(180deg,#0d6a55,var(--em2));color:var(--gold);font-family:'Amiri',serif;font-weight:700;font-size:1.25rem;padding:2px 22px;border-radius:12px;border:2px solid var(--gold)}
+.vnum{position:absolute;top:-22px;left:14px;width:50px;height:50px;display:grid;place-items:center}
+.vnum svg{position:absolute;inset:0}
+.vnum b{position:relative;margin-top:2px;line-height:1;font-family:'Amiri',serif;font-size:1.25rem;color:var(--ink)}
+.vnum small{position:absolute;bottom:-14px;font-size:.7rem;color:var(--gold3);font-weight:700}
+.vtxt{font-family:'Amiri Quran','Amiri',serif;font-size:1.75rem;line-height:2.1;color:var(--ink);text-wrap:balance}
+.expl{margin-top:8px;padding:8px 10px;font-size:1rem;color:var(--ink2);background:rgba(156,116,36,.10);border-radius:12px}
+.q{font-size:1.2rem;font-weight:800;margin:18px 2px 10px;color:#fff6d6}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;text-align:right;font:inherit;font-size:1.05rem;padding:8px 12px;border-radius:16px;border:2px solid var(--gold2);background:var(--ivory);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.2);transition:transform .08s}
+.opt .let{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#2b1d00;background:linear-gradient(180deg,#ffe9a8,#d9ae4c)}
+.opt .tx{flex:1;font-weight:800}
+.opt .mk{flex:none;width:30px;font-size:1.4rem;font-weight:800;text-align:center}
+.opt:active{transform:translateY(2px);background:#fff3c8;border-color:var(--gold3)}
+.opt.ok{background:#d9f4e6;border-color:var(--ok)}
+.opt.ok .let{background:var(--ok);color:#fff}.opt.ok .mk{color:var(--ok)}
+.opt.bad{background:#f9dcda;border-color:var(--bad);opacity:.85}
+.opt.bad .let{background:var(--bad);color:#fff}.opt.bad .mk{color:var(--bad)}
+.opt:disabled{cursor:default}
+.note{min-height:1.8em;margin-top:10px;text-align:center;font-weight:700;color:#ffb4a8}
+.next{margin-top:8px;display:none}
+.next.on{display:flex}
+
+/* الإتمام */
+.big{display:flex;align-items:center;justify-content:center;gap:10px;font-size:2.4rem;font-weight:800;color:#2b1d00;direction:ltr;font-variant-numeric:tabular-nums;margin:6px auto;width:max-content;padding:2px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#e4b957);box-shadow:0 4px 0 #8a6a1f}
+.cert{margin-top:14px;padding:6px;border-radius:18px;background:linear-gradient(135deg,#ffe49a,#b98a2e,#ffe49a)}
+.cert img{width:100%;height:auto;display:block;border-radius:12px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chp{flex:1 1 auto;min-width:96px;min-height:48px;padding:8px 16px;border-radius:14px;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;color:var(--ink);background:#fff;border:2px solid #cdbb85}
+.chp[aria-pressed=true]{background:linear-gradient(180deg,#ffe9a8,#e4b957);border-color:var(--gold3);box-shadow:0 2px 0 #8a6a1f;color:#2b1d00}
+.chp.cl{flex:1 1 100%;background:var(--em2);color:var(--gold);border-color:var(--gold2)}
+.chp.cl[aria-pressed=true]{background:linear-gradient(180deg,#ffe9a8,#e4b957);color:#2b1d00}
+.tabs{display:none;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{padding:6px 14px;border-radius:999px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;color:var(--gold);background:transparent;border:1.5px solid rgba(240,205,124,.5)}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#2b1d00}
+.doneT{font-size:1.55rem;text-align:center;margin:2px 0 10px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,124,.28)}
+.tile svg{width:20px;height:20px}
+.tile b{font-size:1.25rem;font-weight:800;color:#fff;line-height:1.2;direction:ltr;font-variant-numeric:tabular-nums}
+.tile small{font-size:.74rem;color:#cfd9d2}
+.tile.t-p svg{color:#f0cd7c}.tile.t-p b{color:#f0cd7c}
+.tile.t-o svg{color:#5fe0a8}.tile.t-f svg{color:#ff9a5c}.tile.t-c svg{color:#7fc0ff}
+.rankp{margin:10px auto 0;width:max-content;max-width:100%;padding:5px 16px;border-radius:999px;background:rgba(240,205,124,.16);color:var(--gold);font-weight:800;font-size:.95rem;text-align:center}
+.rankp:empty{display:none}
+.certh{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px;color:var(--gold);font-weight:800;font-size:1.05rem}
+.ibs{display:flex;gap:8px}
+.ibtn{display:none;align-items:center;gap:6px;height:40px;padding:0 14px 0 12px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;color:#2b1d00;background:linear-gradient(180deg,#ffe9a8,#e4b957);border:0;box-shadow:0 2px 0 #8a6a1f}
+.ibtn.g{background:transparent;color:var(--gold);border:1.5px solid var(--gold);box-shadow:none}
+.ibtn svg{width:20px;height:20px}
+.ibtn:active{transform:translateY(1px)}
+.cert{margin-top:0;padding:0;border-radius:14px;background:none;border:1.5px solid rgba(240,205,124,.7);box-shadow:0 6px 22px rgba(0,0,0,.35);overflow:hidden}
+.cert img{border-radius:0}
+.tip{font-size:.82rem;color:#aebfb5;margin-top:8px}
+.lbx{margin-top:22px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(240,205,124,.3)}
+.lbt{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lbt .tro{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#d4a94a);color:#3a2a00}
+.lbt b{display:block;font-size:1.3rem;color:#fff;line-height:1.2}
+.lbt small{color:#cfd9d2;font-size:.82rem}
+.pod{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:6px;align-items:end;margin:6px 0 12px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;animation:pop .5s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pc .cr{height:22px;display:grid;place-items:center}
+.pc .cr svg{width:24px;height:24px;filter:drop-shadow(0 0 6px rgba(255,210,90,.8))}
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:#1c1400;border:3px solid #fff3}
+.p1 .av{width:66px;height:66px;font-size:1.8rem;box-shadow:0 0 0 3px rgba(240,205,124,.5),0 0 22px rgba(240,205,124,.55)}
+.p1 .av{background:linear-gradient(160deg,#fff0b8,#e0b14a)}
+.p2 .av{background:linear-gradient(160deg,#fff,#aab5be)}
+.p3 .av{background:linear-gradient(160deg,#f9d9bd,#c98b5c)}
+.pn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:.88rem;line-height:1.3;color:#fff;font-weight:800;word-break:break-word}
+.pcl{color:#cfd9d2;font-size:.74rem}
+.pp{margin-top:4px;font-size:1.35rem;font-weight:800;color:var(--gold);line-height:1.1}
+.pp small{font-size:.68rem;color:#cfd9d2;margin-inline-start:3px}
+.pm{display:flex;flex-direction:column;gap:2px;align-items:center;margin-top:4px;font-size:.76rem;color:#cfd9d2;direction:ltr;font-variant-numeric:tabular-nums}
+.pm span{display:inline-flex;align-items:center;gap:3px}
+.ch{display:inline-flex;align-items:center;gap:3px}
+.c-o{color:#5fe0a8;font-weight:800}.c-f{color:#ff9a5c;font-weight:800}.c-c{color:#7fc0ff}
+.pb{width:100%;margin-top:8px;border-radius:12px 12px 4px 4px;display:grid;place-items:start center;padding-top:6px;font-size:1.3rem;font-weight:800;color:#1c1400}
+.p1 .pb{height:74px;background:linear-gradient(180deg,#ffe9a8,#c9992f)}
+.p2 .pb{height:56px;background:linear-gradient(180deg,#f2f5f7,#8e99a3)}
+.p3 .pb{height:46px;background:linear-gradient(180deg,#f5cfae,#b27846)}
+.pc.me .av{outline:3px solid #5fe0a8;outline-offset:2px}
+.lb{display:grid;gap:7px}
+.lr{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:9px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,124,.18);animation:pop .4s ease both}
+.lr.me{background:rgba(95,224,168,.14);border-color:#5fe0a8}
+.lr .rk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--gold);background:rgba(240,205,124,.14);font-size:.98rem}
+.lr .who{min-width:0}
+.lr .who b{display:block;color:#fff;font-size:.98rem;line-height:1.3;word-break:break-word}
+.lr .who small{color:#cfd9d2;font-size:.78rem}
+.you{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;background:#5fe0a8;color:#06392f;font-size:.7rem;font-weight:800}
+.lr .chips{display:flex;gap:10px;margin-top:3px;font-size:.78rem;direction:ltr;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.lr .pt{font-size:1.3rem;font-weight:800;color:var(--gold);line-height:1;text-align:center}
+.lr .pt small{display:block;font-size:.64rem;color:#cfd9d2;font-weight:700;margin-top:2px}
+.gap{text-align:center;color:#8fa79a;letter-spacing:4px;line-height:1}
+.lbx .tag{background:rgba(255,255,255,.07);color:#cfd9d2;margin-top:10px}
+.card{margin-top:14px;padding:14px;border-radius:20px;background:var(--ivory);color:var(--ink);border:2px solid var(--gold2)}
+.card h2{font-size:1.15rem;color:var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid rgba(15,59,49,.15)}
+th{color:var(--gold3);font-size:.9rem}
+td.t{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+tr.me td{background:rgba(212,169,74,.3);font-weight:800}
+.tag{font-size:.82rem;color:var(--ink2);background:rgba(15,59,49,.08);border-radius:10px;padding:3px 10px;display:inline-block;margin-top:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></symbol>
+    <symbol id="lantern" viewBox="0 0 60 110">
+      <line x1="30" y1="0" x2="30" y2="18" stroke="#f0cd7c" stroke-width="2"/>
+      <path d="M22 18h16l4 8H18z" fill="#d4a94a"/>
+      <path d="M18 26h24c6 14 6 34 0 50H18c-6-16-6-36 0-50z" fill="#f0cd7c"/>
+      <path d="M24 30c-3 12-3 30 0 42M36 30c3 12 3 30 0 42M30 28v48" stroke="#8a6a1f" stroke-width="1.5" fill="none"/>
+      <path d="M18 76h24l-3 8H21z" fill="#d4a94a"/><circle cx="30" cy="92" r="4" fill="#f0cd7c"/>
+    </symbol>
+    <symbol id="octa" viewBox="0 0 40 40"><g fill="none" stroke-width="2"><rect x="8" y="8" width="24" height="24"/><rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)"/></g></symbol>
+  </defs>
+</svg>
+
+<div class="deco" aria-hidden="true">
+  <div class="pat"></div>
+  <svg viewBox="0 0 400 92" preserveAspectRatio="xMidYMax slice" fill="#f0cd7c" fill-opacity=".16">
+    <path d="M0 92V74h46V50h8V36l4-8 4 8v14h8v24h50V62c0-14 10-24 22-24s22 10 22 24v12h14V58c0-28 26-46 50-46s50 18 50 46v16h14V62c0-14 10-24 22-24s22 10 22 24v12h50V50h8V36l4-8 4 8v14h8v24h46v18z"/>
+    <path d="M200 6l-3 6h6z"/>
+  </svg>
+</div>
+
+<div class="wrap">
+
+  <section id="intro" class="screen on">
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid slice">
+        <g class="sway"><use href="#lantern" x="34" y="0" width="46" height="84"/></g>
+        <g class="sway b"><use href="#lantern" x="440" y="0" width="40" height="72"/></g>
+        <use href="#star" x="120" y="30" width="14" height="14" fill="#fff2c6"/>
+        <use href="#star" x="390" y="40" width="12" height="12" fill="#fff2c6"/>
+        <use href="#star" x="96" y="110" width="10" height="10" fill="#fff2c6"/>
+        <use href="#star" x="420" y="120" width="10" height="10" fill="#fff2c6"/>
+        <!-- هلال -->
+        <path d="M296 8a30 30 0 1 0 24 48 24 24 0 1 1 -24 -48z" fill="#f0cd7c"/>
+        <!-- مصحف مفتوح -->
+        <g transform="translate(200 40)">
+          <circle cx="60" cy="62" r="62" fill="rgba(240,205,124,.12)" stroke="#f0cd7c" stroke-width="2"/>
+          <circle cx="60" cy="62" r="54" fill="none" stroke="#f0cd7c" stroke-width="1" stroke-dasharray="3 4"/>
+          <path d="M60 44C46 36 28 36 14 41V92c14-5 32-5 46 3z" fill="#fbf4de" stroke="#d4a94a" stroke-width="2"/>
+          <path d="M60 44c14-8 32-8 46-3V92c-14-5-32-5-46 3z" fill="#fbf4de" stroke="#d4a94a" stroke-width="2"/>
+          <g stroke="#0a5444" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M24 54c10-3 20-3 30 1M24 63c10-3 20-3 30 1M24 72c10-3 20-3 30 1M66 55c10-4 20-4 30-1M66 64c10-4 20-4 30-1M66 73c10-4 20-4 30-1"/></g>
+          <path d="M34 100l26-8 26 8" fill="none" stroke="#d4a94a" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <h1>مسابقة رمضان<br>آيات من سورة النبأ</h1>
+    <div class="orn"><i></i><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="#star"/></svg><i></i></div>
+    <p class="sub">ست مراحل · ستة أسئلة · وقت يحسب لك</p>
+
+    <div class="frame">
+      <div class="badge"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><path d="M58 8a44 44 0 1 0 34 70 35 35 0 1 1 -34 -70z" fill="#2b1d00"/></svg></div>
+      <h2>ما هي المسابقة؟</h2>
+      <p class="def">مسابقة رمضانية قصيرة نتأمل فيها آيات من سورة النبأ، ونختبر فهمنا لمعانيها وبلاغتها ولغتها. في كل مرحلة آية وسؤال واحد بثلاثة خيارات.</p>
+      <div class="rules">
+        <div class="rule r1"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><div><b>اكتبي اسمك وصفك</b><span>ثم اضغطي «ابدأ المسابقة».</span></div></div>
+        <div class="rule r2"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><b>عداد الوقت</b><span>يعمل من لحظة الضغط على «ابدأ».</span></div></div>
+        <div class="rule r3"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg></span><div><b>النقاط</b><span>كل سؤال ١٠ نقاط. من أخطأت لا تحصل على نقاطه، ويقل ما بعده (٥ ثم ٧) ثم يعود ١٠.</span></div></div>
+        <div class="rule r4"><span class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg></span><div><b>شهادة ولوحة الصدارة</b><span>الترتيب بالنقاط، وعند التساوي الأسرع أولاً.</span></div></div>
+      </div>
+    </div>
+
+    <div class="form">
+      <label>الفصل</label>
+      <div id="clsBtns" class="chips2"></div>
+      <label style="margin-top:12px">اختاري اسمك</label>
+      <div id="nameBtns" class="chips2"></div>
+      <input id="nm" type="hidden"><input id="cls" type="hidden">
+      <div id="nmErr" class="err" role="alert"></div>
+      <button id="go" class="btn" type="button">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></svg>
+        ابدأ المسابقة
+      </button>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen" aria-live="polite">
+    <div class="top">
+      <div class="stage" id="stage"></div>
+      <div class="timer" aria-label="الوقت">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>
+        <span id="timer">00:00.0</span>
+      </div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <div class="chips"><span class="chip">النقاط: <b id="pts">٠</b></span><span class="chip">قيمة هذا السؤال: <b id="val">١٠</b></span></div>
+
+    <div class="vcard">
+      <div class="sname"><span class="cart" id="sName"></span></div>
+      <div class="vnum" aria-label="رقم الآية">
+        <svg viewBox="0 0 40 40" width="50" height="50"><use href="#octa" stroke="#9c7424" fill="#fff6d6"/></svg>
+        <b id="sNum"></b><small>آية</small>
+      </div>
+      <div class="vtxt" id="verseTxt"></div>
+      <p class="expl" id="expl"></p>
+    </div>
+
+    <div class="q" id="q"></div>
+    <div class="opts" id="opts"></div>
+    <div class="note" id="note" role="status"></div>
+    <button id="next" class="btn next" type="button"></button>
+  </section>
+
+  <section id="done" class="screen">
+    <div class="hero" style="height:110px" aria-hidden="true">
+      <svg viewBox="0 0 520 110" preserveAspectRatio="xMidYMid slice">
+        <path d="M262 10a36 36 0 1 0 30 58 29 29 0 1 1 -30 -58z" fill="#f0cd7c"/>
+        <use href="#star" x="200" y="22" width="16" height="16" fill="#fff2c6"/>
+        <use href="#star" x="330" y="24" width="16" height="16" fill="#fff2c6"/>
+        <use href="#star" x="150" y="58" width="11" height="11" fill="#fff2c6"/>
+        <use href="#star" x="380" y="60" width="11" height="11" fill="#fff2c6"/>
+      </svg>
+    </div>
+    <h1 class="doneT">أحسنتِ! أنهيتِ المراحل الست</h1>
+    <div class="sum">
+      <div class="tile t-p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"/></svg><b id="finalPts"></b><small id="ofPts"></small></div>
+      <div class="tile t-o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".18"/><path d="M7 12.500l3.200 3.200L17 9"/></svg><b id="sOk"></b><small>صحيحة</small></div>
+      <div class="tile t-f"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-2 5-2 8 0 1 .5 2 1.500 2.500C10 12 9 11 9 9.500 6.500 11 5 13.500 5 16a7 7 0 0 0 14 0c0-4-3-6-4-9-1 1-1.500 2-1.500 3C13 8 12.500 5 12 2z"/></svg><b id="sSt"></b><small>أطول تتابع</small></div>
+      <div class="tile t-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b id="final">00:00.0</b><small>الوقت</small></div>
+    </div>
+    <p class="rankp" id="rank"></p>
+
+    <div class="certh"><span>شهادتك</span>
+      <div class="ibs">
+        <button id="savePdf" class="ibtn" type="button" aria-label="حفظ الشهادة PDF" title="حفظ PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg><span>PDF</span></button>
+        <button id="saveImg" class="ibtn g" type="button" aria-label="حفظ الشهادة كصورة" title="حفظ كصورة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.800"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>صورة</span></button>
+      </div>
+    </div>
+    <div class="cert"><img id="certImg" alt="شهادة شكر وتقدير"></div>
+    <p class="sub tip" id="saveTip">لحفظ الشهادة: اضغطي عليها مطولاً واختاري «حفظ الصورة»، أو التقطي صورة للشاشة.</p>
+
+    <div class="lbx">
+      <div class="lbt"><span class="tro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span><div><b>لوحة الصدارة</b><small>الأعلى نقاطاً، وعند التساوي الأسرع</small></div></div>
+      <div id="tabs" class="tabs"></div>
+      <div id="podium" class="pod"></div>
+      <div id="board" class="lb"></div>
+      <span class="tag">نسخة تجريبية: اللوحة محفوظة على هذا الجهاز فقط</span>
+    </div>
+    <button id="again" class="btn ghost" type="button">العودة للبداية</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var Q = [
+    {v:'وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا', r:'سورة النبأ: ١٢',
+     e:'يُشير السياق القرآني في هذه الآية إلى عظمة الإتقان في خلق الكون، وبناء جرم سماوي عظيم فوق البشر بقدرة إلهية بالغة.',
+     q:'ما الدلالة اللغوية والعلمية الأوسع لوصف السماوات بـ (شِدَادًا) في هذا السياق؟',
+     o:['قريبة المسافة من الغلاف الجوي للأرض','مُحكمة الخلق وقوية البناء لا يعتريها خلل ولا فطور','سريعة الدوران حول مركز الكون'], a:1},
+    {v:'وَبَنَيْنَا فَوْقَكُمْ سَبْعًا شِدَادًا', r:'سورة النبأ: ١٢',
+     e:'يُشير السياق القرآني في هذه الآية إلى عظمة الإتقان في خلق الكون، وبناء جرم سماوي عظيم فوق البشر بقدرة إلهية بالغة.',
+     q:'أيٌّ من الألفاظ الآتية يُعدّ الأقرب لدلالة الفعل (بَنَيْنَا) عند المفسرين في إشارته إلى خلق السماوات؟',
+     o:['الإتقان والإحكام كالبناء المشيّد المتماسك','الإيجاد السريع من العدم دون تدرج زمني','الجمع بين عناصر متفرقة ومتباعدة'], a:0},
+    {v:'وَجَعَلْنَا سِرَاجًا وَهَّاجًا', r:'سورة النبأ: ١٣',
+     e:'يلفت النص القرآني النظر إلى آية كونية في السماء وُظّفت لتكون مصدراً رئيسياً لبقاء الحياة واستمرارها على سطح الأرض.',
+     q:'يجمع وصف الشمس بـ (وَهَّاجًا) في اللغة العربية بين معنيين متلازمين، ما هما؟',
+     o:['العلو والارتفاع مع سرعة الجريان','شدة الإضاءة (الضياء) وشدة الحرارة (الاتقاد) معاً','الثبات في المدار مع انتظام التعاقب'], a:1},
+    {v:'وَجَعَلْنَا سِرَاجًا وَهَّاجًا', r:'سورة النبأ: ١٣',
+     e:'يلفت النص القرآني النظر إلى آية كونية في السماء وُظّفت لتكون مصدراً رئيسياً لبقاء الحياة واستمرارها على سطح الأرض.',
+     q:'ما نوع الصورة البيانية في قوله تعالى (سِرَاجًا) عند الإشارة إلى الشمس؟',
+     o:['كناية عن صفة','استعارة تصريحية','تشبيه مجمل'], a:1},
+    {v:'وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا', r:'سورة النبأ: ١٤',
+     e:'تنتقل الآية إلى وصف دورة الماء في الطبيعة وتفاعل عناصر الجو لتوفير مصدر السقيا الأساسي للأرض والنبات.',
+     q:'اختار الإمام الطبري، ونقل ذلك ابن كثير، أن المقصود بـ (الْمُعْصِرَاتِ) هو:',
+     o:['السحب الممطرة','الجبال الشاهقة التي تحبس الغيوم','الأمواج العالية في البحار'], a:0},
+    {v:'وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا', r:'سورة النبأ: ١٤',
+     e:'تنتقل الآية إلى وصف دورة الماء في الطبيعة وتفاعل عناصر الجو لتوفير مصدر السقيا الأساسي للأرض والنبات.',
+     q:'ما الدلالة الدقيقة لصيغة المبالغة (ثَجَّاجًا) في وصف ماء المطر؟',
+     o:['كثير الصبّ، غزير التدفق، ومتتابع النزول','صافٍ وخالٍ من الشوائب والأملاح','متجدد بتعاقب الفصول الأربعة بانتظام'], a:0}
+  ];
+  var PENALTY = 10000, KEY = 'ramadan_nabaa_lb_preview';
+  var LET = ['أ','ب','ج'];
+  var $ = function(id){return document.getElementById(id)};
+  var st = {name:'', cls:'', i:0, t0:0, pen:0, tick:null, locked:false, adv:null, pts:0, queue:[], val:10, correct:0, cur:0, best:0};
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></svg>';
+
+  function ar(n){ return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}); }
+  function show(id){
+    ['intro','quiz','done'].forEach(function(s){$(s).classList.toggle('on', s===id)});
+    window.scrollTo(0,0);
+  }
+  function fmt(ms){
+    var t = Math.floor(ms/100), d = t%10, s = Math.floor(t/10)%60, m = Math.floor(t/600);
+    return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+'.'+d;
+  }
+  function elapsed(){ return performance.now() - st.t0 + st.pen; }
+
+  function track(){
+    var h = '';
+    for(var k=0;k<Q.length;k++){
+      if(k) h += '<div class="ln '+(k<=st.i?'done':'')+'"></div>';
+      h += '<span class="step '+(k<st.i?'done':(k===st.i?'cur':''))+'">'+STAR+'</span>';
+    }
+    $('track').innerHTML = h;
+  }
+
+  function render(){
+    var q = Q[st.i];
+    st.locked = false; clearTimeout(st.adv);
+    st.val = st.queue.length ? st.queue.shift() : 10;
+    $('val').textContent = ar(st.val); $('pts').textContent = ar(st.pts);
+    $('stage').textContent = 'المرحلة ' + ar(st.i+1) + ' من ' + ar(Q.length);
+    track();
+    var parts = q.r.split(': ');
+    $('sName').textContent = parts[0];
+    $('sNum').textContent = parts[1] || '';
+    $('verseTxt').textContent = '﴿ ' + q.v + ' ﴾';
+    $('expl').textContent = q.e;
+    $('q').textContent = q.q;
+    $('note').textContent = '';
+    $('next').classList.remove('on');
+    $('next').textContent = (st.i === Q.length-1) ? 'إنهاء المسابقة' : 'المرحلة التالية';
+    var box = $('opts'); box.textContent = '';
+    q.o.forEach(function(txt, idx){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      var l = document.createElement('span'); l.className = 'let'; l.textContent = LET[idx];
+      var t = document.createElement('span'); t.className = 'tx'; t.textContent = txt;
+      var m = document.createElement('span'); m.className = 'mk';
+      b.appendChild(l); b.appendChild(t); b.appendChild(m);
+      b.addEventListener('click', function(){ pick(b, idx); });
+      box.appendChild(b);
+    });
+  }
+
+  function pick(btn, idx){
+    if(st.locked) return;
+    st.locked = true;
+    var q = Q[st.i], kids = $('opts').children;
+    Array.prototype.forEach.call(kids, function(b){ b.disabled = true; });
+    if(idx === q.a){
+      btn.classList.add('ok'); btn.querySelector('.mk').textContent = '✓';
+      st.pts += st.val; st.correct++; st.cur++; if(st.cur > st.best) st.best = st.cur;
+      $('note').style.color = '#9be8c3';
+      $('note').textContent = 'إجابة صحيحة: +' + ar(st.val) + ' نقاط';
+    } else {
+      btn.classList.add('bad'); btn.querySelector('.mk').textContent = '✕';
+      var good = kids[q.a]; good.classList.add('ok'); good.querySelector('.mk').textContent = '✓';
+      st.queue = [5,7]; st.cur = 0;
+      $('note').style.color = '';
+      $('note').textContent = (st.i === Q.length-1) ? 'إجابة خاطئة: لا نقاط لهذا السؤال.' : 'إجابة خاطئة: لا نقاط لهذا السؤال، وما بعده بـ ٥ ثم ٧ نقاط.';
+    }
+    $('pts').textContent = ar(st.pts);
+    $('next').classList.add('on');
+  }
+
+  function next(){
+    if(!st.locked) return;
+    st.locked = false; clearTimeout(st.adv);
+    st.i++;
+    if(st.i >= Q.length) finish(); else render();
+  }
+
+  function load(){
+    try{ var a = JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a)); }catch(e){} }
+
+  function finish(){
+    clearInterval(st.tick);
+    var ms = Math.round(elapsed());
+    $('timer').textContent = fmt(ms);
+    var id = Date.now();
+    var list = load();
+    list.push({id:id, name:st.name, cls:st.cls, pts:st.pts, ok:st.correct, streak:st.best, ms:ms, ts:id});
+    list.sort(function(a,b){return (b.pts-a.pts) || (a.ms-b.ms)});
+    list = list.slice(0,50);
+    save(list);
+    var seen = {}; list = list.filter(function(x){ var k = x.name + '|' + x.cls; if(seen[k]) return false; seen[k] = 1; return true; });
+    function mine(x){ return x.name === st.name && x.cls === st.cls; }
+
+    $('final').textContent = fmt(ms);
+    $('sOk').textContent = ar(st.correct) + '/' + ar(Q.length);
+    $('sSt').textContent = ar(st.best);
+    $('finalPts').textContent = ar(st.pts);
+    $('ofPts').textContent = 'من ' + ar(Q.length*10) + ' نقطة';
+    var pos = list.findIndex(mine);
+    $('rank').textContent = pos>=0 ? 'ترتيبك ' + ar(pos+1) + ' من ' + ar(list.length) : '';
+    drawCert(st.name, st.cls, fmt(ms), st.pts);
+
+    var I = {
+      crown:'<svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#f0cd7c"/></svg>',
+      ok:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".2"/><path d="M7 12.500l3.200 3.200L17 9"/></svg>',
+      fire:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4-2 5-2 8 0 1 .5 2 1.500 2.500C10 12 9 11 9 9.500 6.500 11 5 13.500 5 16a7 7 0 0 0 14 0c0-4-3-6-4-9-1 1-1.500 2-1.500 3C13 8 12.500 5 12 2z"/></svg>',
+      clk:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>'
+    };
+    function chip(cls, icon, txt){ var e = document.createElement('span'); e.className = 'ch ' + cls; e.innerHTML = icon; e.appendChild(document.createTextNode(txt)); return e; }
+    function youBadge(){ var y = document.createElement('span'); y.className = 'you'; y.textContent = 'أنتِ'; return y; }
+    var pd = $('podium'), tb = $('board'), view = list;
+    function paint(){
+    var pos = view.findIndex(mine); pd.textContent = ''; tb.textContent = '';
+    [1,0,2].forEach(function(k){
+      var x = view[k]; if(!x) return;
+      var c = document.createElement('div'); c.className = 'pc p' + (k+1) + (mine(x) ? ' me' : '');
+      c.style.animationDelay = (k*0.1) + 's';
+      var cr = document.createElement('div'); cr.className = 'cr'; if(k===0) cr.innerHTML = I.crown;
+      var av = document.createElement('div'); av.className = 'av'; av.textContent = (x.name||'').trim().charAt(0);
+      var pn = document.createElement('b'); pn.className = 'pn'; pn.textContent = x.name;
+      var pcl = document.createElement('small'); pcl.className = 'pcl'; pcl.textContent = x.cls || '';
+      var pp = document.createElement('div'); pp.className = 'pp'; pp.textContent = ar(x.pts);
+      var ps = document.createElement('small'); ps.textContent = 'نقطة'; pp.appendChild(ps);
+      var pm = document.createElement('div'); pm.className = 'pm';
+      var l1 = document.createElement('span'); l1.appendChild(chip('c-o', I.ok, ar(x.ok))); l1.appendChild(chip('c-f', I.fire, ar(x.streak)));
+      var l2 = chip('c-c', I.clk, fmt(x.ms));
+      pm.appendChild(l1); pm.appendChild(l2);
+      var pb = document.createElement('div'); pb.className = 'pb'; pb.textContent = ar(k+1);
+      c.appendChild(cr); c.appendChild(av); c.appendChild(pn); c.appendChild(pcl); c.appendChild(pp); c.appendChild(pm); c.appendChild(pb);
+      pd.appendChild(c);
+    });
+    function mkRow(x, k){
+      var r = document.createElement('div'); r.className = 'lr' + (mine(x) ? ' me' : '');
+      r.style.animationDelay = (Math.min(k,10)*0.04) + 's';
+      var rk = document.createElement('div'); rk.className = 'rk'; rk.textContent = ar(k+1);
+      var who = document.createElement('div'); who.className = 'who';
+      var nb = document.createElement('b'); nb.textContent = x.name; if(mine(x)) nb.appendChild(youBadge());
+      var sm = document.createElement('small'); sm.textContent = x.cls || '';
+      who.appendChild(nb); who.appendChild(sm);
+      var ch = document.createElement('div'); ch.className = 'chips';
+      ch.appendChild(chip('c-c', I.clk, fmt(x.ms))); ch.appendChild(chip('c-f', I.fire, ar(x.streak))); ch.appendChild(chip('c-o', I.ok, ar(x.ok)));
+      who.appendChild(ch);
+      var pt = document.createElement('div'); pt.className = 'pt'; pt.textContent = ar(x.pts);
+      var ps = document.createElement('small'); ps.textContent = 'نقطة'; pt.appendChild(ps);
+      r.appendChild(rk); r.appendChild(who); r.appendChild(pt);
+      return r;
+    }
+    view.slice(3,10).forEach(function(x, j){ tb.appendChild(mkRow(x, j+3)); });
+    if(pos >= 10){
+      var g = document.createElement('div'); g.className = 'gap'; g.textContent = '• • •'; tb.appendChild(g);
+      tb.appendChild(mkRow(view[pos], pos));
+    }
+    }
+    var tabs = $('tabs'); tabs.textContent = ''; var cl = Object.keys(ROSTER);
+    tabs.style.display = cl.length > 1 ? 'flex' : 'none';
+    ['الكل'].concat(cl).forEach(function(c, i){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', i===0 ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        view = i===0 ? list : list.filter(function(x){ return x.cls === c; });
+        Array.prototype.forEach.call(tabs.children, function(t){ t.setAttribute('aria-pressed', t===b ? 'true' : 'false'); });
+        paint();
+      });
+      tabs.appendChild(b);
+    });
+    paint();
+    show('done');
+  }
+
+  var certCanvas = null;
+  function drawCert(name, cls, time, pts){
+    var W = 1754, H = 1240;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var date = new Date().toLocaleDateString('ar-SA',{year:'numeric',month:'long',day:'numeric'});
+    function octa(cx,cy,r,col,lw){ x.strokeStyle=col; x.lineWidth=lw; x.strokeRect(cx-r,cy-r,2*r,2*r); x.save(); x.translate(cx,cy); x.rotate(Math.PI/4); x.strokeRect(-r,-r,2*r,2*r); x.restore(); }
+    function star(cx,cy,r,col){ x.fillStyle=col; x.beginPath(); for(var k=0;k<10;k++){ var rr=k%2?r*.42:r, a=Math.PI/5*k-Math.PI/2; x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a)); } x.closePath(); x.fill(); }
+    function paint(){
+      x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#06392f'; x.fillRect(0,0,W,H);
+      var g = x.createLinearGradient(0,0,W,H);
+      g.addColorStop(0,'#ffe49a'); g.addColorStop(.5,'#b98a2e'); g.addColorStop(1,'#ffe49a');
+      x.strokeStyle = g; x.lineWidth = 10; x.strokeRect(34,34,W-68,H-68);
+      x.fillStyle = '#fbf4de'; x.fillRect(70,70,W-140,H-140);
+      x.strokeStyle = '#d4a94a'; x.lineWidth = 3; x.strokeRect(92,92,W-184,H-184);
+      [[150,150],[W-150,150],[150,H-150],[W-150,H-150]].forEach(function(p){ octa(p[0],p[1],34,'#b98a2e',3); star(p[0],p[1],11,'#d4a94a'); });
+      // هلال ونجوم
+      x.fillStyle = '#b98a2e'; x.beginPath(); x.arc(W/2,190,62,0,Math.PI*2); x.fill();
+      x.fillStyle = '#fbf4de'; x.beginPath(); x.arc(W/2+26,176,56,0,Math.PI*2); x.fill();
+      star(W/2-120,160,22,'#b98a2e'); star(W/2+120,140,16,'#b98a2e'); star(W/2-190,215,13,'#d4a94a'); star(W/2+190,205,13,'#d4a94a');
+      x.fillStyle = '#06392f'; x.font = '700 112px Amiri, serif';
+      x.fillText('شهادة شكر وتقدير', W/2, 335);
+      x.fillStyle = '#9c7424'; x.fillRect(W/2-180,418,360,4);
+      x.fillStyle = '#0f3b31'; x.font = '500 46px Tajawal, sans-serif';
+      x.fillText('تُمنح الطالبة', W/2, 470);
+      x.fillStyle = '#0a5444'; x.font = '700 120px Amiri, serif';
+      var nm = name; while(x.measureText(nm).width > W-400 && nm.length > 2){ nm = nm.slice(0,-1); }
+      x.fillText(nm, W/2, 585);
+      x.fillStyle = '#0f3b31'; x.font = '500 46px Tajawal, sans-serif';
+      x.fillText('الصف: ' + cls, W/2, 692);
+      x.fillText('لإتمامها مسابقة رمضان في تأمل آيات من سورة النبأ', W/2, 780);
+      x.fillText('بمجموع ' + ar(pts) + ' من ' + ar(Q.length*10) + ' نقطة', W/2, 850);
+      x.fillText('بزمن قدره ' + time + '   ·   ' + date, W/2, 915);
+      x.strokeStyle = '#9c7424'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(320,1030); x.lineTo(720,1030); x.moveTo(W-720,1030); x.lineTo(W-320,1030); x.stroke();
+      x.font = '500 36px Tajawal, sans-serif'; x.fillStyle = '#0f3b31';
+      x.fillText('المشرفة', 520, 1076); x.fillText('إدارة المدرسة', W-520, 1076);
+      certCanvas = c;
+      $('certImg').src = c.toDataURL('image/png');
+    }
+    var f = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 100px Amiri'), document.fonts.load('500 40px Tajawal')]) : Promise.resolve();
+    f.then(paint, paint);
+  }
+  var dl = null, hosted = !window.claude;
+  if(hosted){ $('savePdf').style.display='inline-flex'; $('saveImg').style.display='inline-flex'; }
+  try{ if(window.claude && window.claude.use){ window.claude.use('downloads').then(function(d){ dl = d; if(d){ $('savePdf').style.display='inline-flex'; $('saveImg').style.display='inline-flex'; } }, function(){}); } }catch(e){}
+  function saveFile(name, data){
+    if(hosted){
+      var blob = data instanceof Blob ? data : new Blob([data]);
+      var u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+      return;
+    }
+    if(!dl) return;
+    dl.save({filename:name, data:data}).catch(function(err){
+      if(err && err.code === 'declined') return;
+      $('saveTip').textContent = 'تعذر الحفظ المباشر. اضغطي على الشهادة مطولاً واختاري «حفظ الصورة».';
+    });
+  }
+  $('savePdf').addEventListener('click', function(){
+    if(!certCanvas) return;
+    if(!(window.jspdf && window.jspdf.jsPDF)){ $('saveTip').textContent = 'تعذر تجهيز الـPDF الآن. استخدمي حفظ الصورة.'; return; }
+    var pdf = new window.jspdf.jsPDF({orientation:'landscape', unit:'mm', format:'a4'});
+    pdf.addImage(certCanvas.toDataURL('image/jpeg',0.95), 'JPEG', 0, 0, 297, 210);
+    saveFile('شهادة شكر وتقدير - ' + st.name + '.pdf', pdf.output('blob'));
+  });
+  $('saveImg').addEventListener('click', function(){
+    if(!certCanvas) return;
+    certCanvas.toBlob(function(b){ if(b) saveFile('شهادة شكر وتقدير - ' + st.name + '.png', b); }, 'image/png');
+  });
+
+  var ROSTER = {'فصل ١':['طالبة ١','طالبة ٢','طالبة ٣','طالبة ٤','طالبة ٥'],'فصل ٢':['طالبة ١','طالبة ٢','طالبة ٣','طالبة ٤','طالبة ٥'],'فصل ٣':['طالبة ١','طالبة ٢','طالبة ٣','طالبة ٤','طالبة ٥']};
+  function pickClass(c){
+    $('cls').value = c; $('nm').value = '';
+    Array.prototype.forEach.call($('clsBtns').children, function(b){ b.setAttribute('aria-pressed', b.textContent===c ? 'true' : 'false'); });
+    var box = $('nameBtns'); box.textContent = '';
+    (ROSTER[c]||[]).forEach(function(n){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chp'; b.textContent = n; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        $('nm').value = n; $('nmErr').textContent = '';
+        Array.prototype.forEach.call(box.children, function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); });
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildRoster(){
+    var box = $('clsBtns'); box.textContent = '';
+    Object.keys(ROSTER).forEach(function(c){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chp cl'; b.textContent = c; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){ pickClass(c); });
+      box.appendChild(b);
+    });
+    pickClass(Object.keys(ROSTER)[0]);
+  }
+  buildRoster();
+
+  function start(){
+    var n = $('nm').value.trim().replace(/\s+/g,' ');
+    if(n.length < 2){ $('nmErr').textContent = 'اختاري اسمك من القائمة أولاً.'; return; }
+    var c = $('cls').value.trim().replace(/\s+/g,' ');
+    if(c.length < 1){ $('nmErr').textContent = 'اختاري الفصل أولاً.'; return; }
+    $('nmErr').textContent = '';
+    st.name = n; st.cls = c; st.i = 0; st.pen = 0; st.pts = 0; st.queue = []; st.correct = 0; st.cur = 0; st.best = 0;
+    show('quiz'); render();
+    st.t0 = performance.now();
+    clearInterval(st.tick);
+    $('timer').textContent = '00:00.0';
+    st.tick = setInterval(function(){ $('timer').textContent = fmt(elapsed()); }, 100);
+  }
+
+  $('go').addEventListener('click', start);
+  $('next').addEventListener('click', next);
+  $('again').addEventListener('click', function(){ buildRoster(); show('intro'); });
+})();
+</script>
+</body>
+</html>
