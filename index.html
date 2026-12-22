@@ -111,6 +111,14 @@ input[type=text]:focus-visible,button:focus-visible{outline:3px solid var(--em3)
 .big{display:flex;align-items:center;justify-content:center;gap:10px;font-size:2.4rem;font-weight:800;color:#2b1d00;direction:ltr;font-variant-numeric:tabular-nums;margin:6px auto;width:max-content;padding:2px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe9a8,#e4b957);box-shadow:0 4px 0 #8a6a1f}
 .cert{margin-top:14px;padding:6px;border-radius:18px;background:linear-gradient(135deg,#ffe49a,#b98a2e,#ffe49a)}
 .cert img{width:100%;height:auto;display:block;border-radius:12px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chp{flex:1 1 auto;min-width:96px;min-height:48px;padding:8px 16px;border-radius:14px;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer;color:var(--ink);background:#fff;border:2px solid #cdbb85}
+.chp[aria-pressed=true]{background:linear-gradient(180deg,#ffe9a8,#e4b957);border-color:var(--gold3);box-shadow:0 2px 0 #8a6a1f;color:#2b1d00}
+.chp.cl{flex:1 1 100%;background:var(--em2);color:var(--gold);border-color:var(--gold2)}
+.chp.cl[aria-pressed=true]{background:linear-gradient(180deg,#ffe9a8,#e4b957);color:#2b1d00}
+.tabs{display:none;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{padding:6px 14px;border-radius:999px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;color:var(--gold);background:transparent;border:1.5px solid rgba(240,205,124,.5)}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#2b1d00}
 .doneT{font-size:1.55rem;text-align:center;margin:2px 0 10px}
 .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(240,205,124,.28)}
@@ -245,10 +253,11 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     </div>
 
     <div class="form">
-      <label for="nm">اسم الطالبة</label>
-      <input id="nm" type="text" maxlength="40" autocomplete="off" placeholder="اكتبي اسمك هنا">
-      <label for="cls" style="margin-top:12px">الصف</label>
-      <input id="cls" type="text" maxlength="30" autocomplete="off" placeholder="مثال: الأول الثانوي / شعبة ٣">
+      <label>الفصل</label>
+      <div id="clsBtns" class="chips2"></div>
+      <label style="margin-top:12px">اختاري اسمك</label>
+      <div id="nameBtns" class="chips2"></div>
+      <input id="nm" type="hidden"><input id="cls" type="hidden">
       <div id="nmErr" class="err" role="alert"></div>
       <button id="go" class="btn" type="button">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 15.6 6.2 19.3l1.6-6.6L2.6 8.3l6.8-.5z"/></svg>
@@ -314,6 +323,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
 
     <div class="lbx">
       <div class="lbt"><span class="tro"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span><div><b>لوحة الصدارة</b><small>الأعلى نقاطاً، وعند التساوي الأسرع</small></div></div>
+      <div id="tabs" class="tabs"></div>
       <div id="podium" class="pod"></div>
       <div id="board" class="lb"></div>
       <span class="tag">نسخة تجريبية: اللوحة محفوظة على هذا الجهاز فقط</span>
@@ -449,13 +459,15 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     list.sort(function(a,b){return (b.pts-a.pts) || (a.ms-b.ms)});
     list = list.slice(0,50);
     save(list);
+    var seen = {}; list = list.filter(function(x){ var k = x.name + '|' + x.cls; if(seen[k]) return false; seen[k] = 1; return true; });
+    function mine(x){ return x.name === st.name && x.cls === st.cls; }
 
     $('final').textContent = fmt(ms);
     $('sOk').textContent = ar(st.correct) + '/' + ar(Q.length);
     $('sSt').textContent = ar(st.best);
     $('finalPts').textContent = ar(st.pts);
     $('ofPts').textContent = 'من ' + ar(Q.length*10) + ' نقطة';
-    var pos = list.findIndex(function(x){return x.id===id});
+    var pos = list.findIndex(mine);
     $('rank').textContent = pos>=0 ? 'ترتيبك ' + ar(pos+1) + ' من ' + ar(list.length) : '';
     drawCert(st.name, st.cls, fmt(ms), st.pts);
 
@@ -467,10 +479,12 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     };
     function chip(cls, icon, txt){ var e = document.createElement('span'); e.className = 'ch ' + cls; e.innerHTML = icon; e.appendChild(document.createTextNode(txt)); return e; }
     function youBadge(){ var y = document.createElement('span'); y.className = 'you'; y.textContent = 'أنتِ'; return y; }
-    var pd = $('podium'); pd.textContent = ''; var tb = $('board'); tb.textContent = '';
+    var pd = $('podium'), tb = $('board'), view = list;
+    function paint(){
+    var pos = view.findIndex(mine); pd.textContent = ''; tb.textContent = '';
     [1,0,2].forEach(function(k){
-      var x = list[k]; if(!x) return;
-      var c = document.createElement('div'); c.className = 'pc p' + (k+1) + (x.id===id ? ' me' : '');
+      var x = view[k]; if(!x) return;
+      var c = document.createElement('div'); c.className = 'pc p' + (k+1) + (mine(x) ? ' me' : '');
       c.style.animationDelay = (k*0.1) + 's';
       var cr = document.createElement('div'); cr.className = 'cr'; if(k===0) cr.innerHTML = I.crown;
       var av = document.createElement('div'); av.className = 'av'; av.textContent = (x.name||'').trim().charAt(0);
@@ -487,11 +501,11 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       pd.appendChild(c);
     });
     function mkRow(x, k){
-      var r = document.createElement('div'); r.className = 'lr' + (x.id===id ? ' me' : '');
+      var r = document.createElement('div'); r.className = 'lr' + (mine(x) ? ' me' : '');
       r.style.animationDelay = (Math.min(k,10)*0.04) + 's';
       var rk = document.createElement('div'); rk.className = 'rk'; rk.textContent = ar(k+1);
       var who = document.createElement('div'); who.className = 'who';
-      var nb = document.createElement('b'); nb.textContent = x.name; if(x.id===id) nb.appendChild(youBadge());
+      var nb = document.createElement('b'); nb.textContent = x.name; if(mine(x)) nb.appendChild(youBadge());
       var sm = document.createElement('small'); sm.textContent = x.cls || '';
       who.appendChild(nb); who.appendChild(sm);
       var ch = document.createElement('div'); ch.className = 'chips';
@@ -502,11 +516,24 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
       r.appendChild(rk); r.appendChild(who); r.appendChild(pt);
       return r;
     }
-    list.slice(3,10).forEach(function(x, j){ tb.appendChild(mkRow(x, j+3)); });
+    view.slice(3,10).forEach(function(x, j){ tb.appendChild(mkRow(x, j+3)); });
     if(pos >= 10){
       var g = document.createElement('div'); g.className = 'gap'; g.textContent = '• • •'; tb.appendChild(g);
-      tb.appendChild(mkRow(list[pos], pos));
+      tb.appendChild(mkRow(view[pos], pos));
     }
+    }
+    var tabs = $('tabs'); tabs.textContent = ''; var cl = Object.keys(ROSTER);
+    tabs.style.display = cl.length > 1 ? 'flex' : 'none';
+    ['الكل'].concat(cl).forEach(function(c, i){
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', i===0 ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        view = i===0 ? list : list.filter(function(x){ return x.cls === c; });
+        Array.prototype.forEach.call(tabs.children, function(t){ t.setAttribute('aria-pressed', t===b ? 'true' : 'false'); });
+        paint();
+      });
+      tabs.appendChild(b);
+    });
+    paint();
     show('done');
   }
 
@@ -583,11 +610,36 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
     certCanvas.toBlob(function(b){ if(b) saveFile('شهادة شكر وتقدير - ' + st.name + '.png', b); }, 'image/png');
   });
 
+  var ROSTER = {'فصل عز':['بتال','ميان','عز','إبراهيم','منيرة']};
+  function pickClass(c){
+    $('cls').value = c; $('nm').value = '';
+    Array.prototype.forEach.call($('clsBtns').children, function(b){ b.setAttribute('aria-pressed', b.textContent===c ? 'true' : 'false'); });
+    var box = $('nameBtns'); box.textContent = '';
+    (ROSTER[c]||[]).forEach(function(n){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chp'; b.textContent = n; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        $('nm').value = n; $('nmErr').textContent = '';
+        Array.prototype.forEach.call(box.children, function(x){ x.setAttribute('aria-pressed', x===b ? 'true' : 'false'); });
+      });
+      box.appendChild(b);
+    });
+  }
+  function buildRoster(){
+    var box = $('clsBtns'); box.textContent = '';
+    Object.keys(ROSTER).forEach(function(c){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chp cl'; b.textContent = c; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){ pickClass(c); });
+      box.appendChild(b);
+    });
+    pickClass(Object.keys(ROSTER)[0]);
+  }
+  buildRoster();
+
   function start(){
     var n = $('nm').value.trim().replace(/\s+/g,' ');
-    if(n.length < 2){ $('nmErr').textContent = 'اكتبي اسمك أولاً (حرفان على الأقل).'; $('nm').focus(); return; }
+    if(n.length < 2){ $('nmErr').textContent = 'اختاري اسمك من القائمة أولاً.'; return; }
     var c = $('cls').value.trim().replace(/\s+/g,' ');
-    if(c.length < 1){ $('nmErr').textContent = 'اكتبي صفك أيضاً.'; $('cls').focus(); return; }
+    if(c.length < 1){ $('nmErr').textContent = 'اختاري الفصل أولاً.'; return; }
     $('nmErr').textContent = '';
     st.name = n; st.cls = c; st.i = 0; st.pen = 0; st.pts = 0; st.queue = []; st.correct = 0; st.cur = 0; st.best = 0;
     show('quiz'); render();
@@ -599,8 +651,7 @@ tr.me td{background:rgba(212,169,74,.3);font-weight:800}
 
   $('go').addEventListener('click', start);
   $('next').addEventListener('click', next);
-  $('cls').addEventListener('keydown', function(e){ if(e.key==='Enter') start(); });
-  $('again').addEventListener('click', function(){ $('nm').value=''; $('cls').value=''; show('intro'); });
+  $('again').addEventListener('click', function(){ buildRoster(); show('intro'); });
 })();
 </script>
 </body>
